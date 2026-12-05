@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=mgmoe — Lamplit Terminal
+GenericName=MedGemma 2 Local Launcher
+Comment=Run MedGemma 2 E4B and 26B MoE locally on 8 GB VRAM
+Exec=@EXEC_GUI@
+Icon=mgmoe
+Terminal=false
+Categories=Science;MedicalSoftware;
+Keywords=MedGemma;LLM;AI;Medical;MoE;llama.cpp;
+StartupNotify=true

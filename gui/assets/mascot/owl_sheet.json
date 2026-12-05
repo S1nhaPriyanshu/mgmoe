@@ -1,0 +1,24 @@
+{
+  "image": "owl_sheet.png",
+  "frameSize": 92,
+  "frames": {
+    "idle": {
+      "x": 0,
+      "y": 0
+    },
+    "sleep": {
+      "x": 92,
+      "y": 0
+    },
+    "reading": {
+      "x": 184,
+      "y": 0
+    },
+    "panic": {
+      "x": 276,
+      "y": 0
+    }
+  },
+  "rendering": "pixelated",
+  "note": "Scale by integer factors with CSS image-rendering: pixelated."
+}

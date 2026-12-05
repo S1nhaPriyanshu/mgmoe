@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+*.docx
+
+# Large downloaded third-party assets (restored via scripts/fetch_assets.py)
+gui/assets/inbox/
+gui/assets/fonts/
+gui/assets/icons/
+gui/assets/textures/
+gui/node_modules/
+gui/dist/
+
+# Local runtimes, GGUF weights, benchmarks, and user profiles
+runtime/
+models/
+bench/
+dist/
+profiles.json

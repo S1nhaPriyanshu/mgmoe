@@ -1,0 +1,386 @@
+/* Lamplit Terminal — Dark Academia (70%) × Retro Playful (30%) */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/assets/fonts/CormorantGaramond[wght].ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/assets/fonts/CormorantGaramond-Italic[wght].ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/assets/fonts/EBGaramond[wght].ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/assets/fonts/EBGaramond-Italic[wght].ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'VT323';
+  src: url('/assets/fonts/VT323-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('/assets/fonts/PixelifySans[wght].ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Special Elite';
+  src: url('/assets/fonts/SpecialElite-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink-night: #16130f;
+  --oak: #2a211a;
+  --leather: #3b2a20;
+  --parchment: #e9dfc7;
+  --parchment-dim: #cbbda0;
+  --brass: #c5a059;
+  --brass-dark: #8c6d32;
+  --oxblood: #7a1f1f;
+  --oxblood-bright: #b53232;
+  --sage: #7d8f69;
+  --phosphor: #9cff8a;
+  --candle: #ffb347;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'EB Garamond', Georgia, serif;
+  --font-pixel: 'Pixelify Sans', monospace;
+  --font-crt: 'VT323', monospace;
+  --font-typewriter: 'Special Elite', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--ink-night);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Candlelight ambient vignette + subtle wood/paper grain */
+.study-backdrop {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255, 179, 71, 0.09), transparent 45%),
+    radial-gradient(circle at 82% 76%, rgba(197, 160, 89, 0.06), transparent 50%),
+    linear-gradient(180deg, rgba(22, 19, 15, 0.94), rgba(22, 19, 15, 0.97)),
+    url('/assets/textures/wood051/Wood051_1K-JPG_Color.jpg');
+  background-size: auto, auto, auto, 512px 512px;
+  animation: candle-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes candle-breathe {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  35% {
+    filter: brightness(0.97);
+  }
+  65% {
+    filter: brightness(1.03);
+  }
+}
+
+.parchment-card {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(233, 223, 199, 0.96), rgba(220, 206, 176, 0.96)),
+    url('/assets/textures/paper006/Paper006_1K-JPG_Color.jpg');
+  background-size: cover;
+  color: #1f1913;
+  border: 2px solid var(--brass-dark);
+  box-shadow: 5px 5px 0 rgba(10, 8, 6, 0.85), inset 0 0 0 1px rgba(140, 109, 50, 0.25);
+  border-radius: 3px;
+}
+
+.parchment-card::before,
+.oak-panel::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--brass), var(--brass)) top left / 14px 1px no-repeat,
+    linear-gradient(var(--brass), var(--brass)) top left / 1px 14px no-repeat,
+    linear-gradient(var(--brass), var(--brass)) top right / 14px 1px no-repeat,
+    linear-gradient(var(--brass), var(--brass)) top right / 1px 14px no-repeat,
+    linear-gradient(var(--brass), var(--brass)) bottom left / 14px 1px no-repeat,
+    linear-gradient(var(--brass), var(--brass)) bottom left / 1px 14px no-repeat,
+    linear-gradient(var(--brass), var(--brass)) bottom right / 14px 1px no-repeat,
+    linear-gradient(var(--brass), var(--brass)) bottom right / 1px 14px no-repeat;
+  opacity: 0.6;
+}
+
+.oak-panel {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(42, 33, 26, 0.96), rgba(33, 26, 20, 0.97)),
+    url('/assets/textures/wood051/Wood051_1K-JPG_Color.jpg');
+  background-size: 380px 380px;
+  border: 2px solid var(--brass-dark);
+  box-shadow: 5px 5px 0 #0c0a08;
+  border-radius: 3px;
+}
+
+.leather-panel {
+  background:
+    linear-gradient(180deg, rgba(59, 42, 32, 0.95), rgba(44, 31, 23, 0.97)),
+    url('/assets/textures/leather037/Leather037_1K-JPG_Color.jpg');
+  background-size: 360px 360px;
+  border: 2px solid var(--brass);
+  box-shadow: 5px 5px 0 #0c0a08;
+  border-radius: 3px;
+}
+
+.ornate-rule {
+  border: 0;
+  height: 3px;
+  border-top: 1px solid var(--brass);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+  margin: 0.75rem 0;
+}
+
+/* Neo-brutalist retro press-into-shadow buttons */
+.btn-retro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-pixel);
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+  padding: 0.48rem 0.95rem;
+  background: var(--leather);
+  color: var(--parchment);
+  border: 2px solid var(--brass);
+  box-shadow: 4px 4px 0 #0b0907;
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
+  user-select: none;
+}
+
+.btn-retro:hover:not(:disabled) {
+  background: #4b3629;
+  color: var(--candle);
+}
+
+.btn-retro:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #0b0907;
+}
+
+.btn-retro:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-retro.active {
+  background: var(--brass);
+  color: var(--ink-night);
+  border-color: var(--parchment);
+}
+
+.btn-retro.danger {
+  background: var(--oxblood);
+  border-color: #d67a7a;
+}
+
+.btn-wax {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #9f2d2d, var(--oxblood) 65%, #4d1111 100%);
+  color: var(--parchment);
+  border: 2px solid var(--brass);
+  box-shadow: 0 5px 0 #0c0a08, 0 0 18px rgba(181, 50, 50, 0.35);
+  cursor: pointer;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.btn-wax:active:not(:disabled) {
+  transform: translateY(4px) scale(0.97);
+  box-shadow: 0 1px 0 #0c0a08;
+}
+
+.btn-wax:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* CRT monitor */
+.crt-screen {
+  position: relative;
+  background: radial-gradient(circle at 50% 45%, #122114 0%, #09110a 80%, #050906 100%);
+  color: var(--phosphor);
+  font-family: var(--font-crt);
+  font-size: 1.12rem;
+  line-height: 1.25;
+  border: 3px solid #3c342b;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85), 4px 4px 0 #0b0907;
+  border-radius: 6px;
+  overflow: hidden;
+  text-shadow: 0 0 6px rgba(156, 255, 138, 0.45);
+}
+
+.crt-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.25) 3px,
+    rgba(0, 0, 0, 0.25) 4px
+  );
+}
+
+.crt-power-on {
+  animation: crt-on 380ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes crt-on {
+  0% {
+    transform: scaleY(0.03) scaleX(0.3);
+    filter: brightness(2.5);
+  }
+  50% {
+    transform: scaleY(0.05) scaleX(1);
+    filter: brightness(1.8);
+  }
+  100% {
+    transform: scaleY(1) scaleX(1);
+    filter: brightness(1);
+  }
+}
+
+/* Ink bleed reveal class */
+.ink-reveal {
+  animation: ink-settle 620ms ease-out forwards;
+}
+
+@keyframes ink-settle {
+  0% {
+    filter: url(#ink-bleed);
+    opacity: 0.35;
+  }
+  100% {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+.pixel-icon {
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+  filter: invert(88%) sepia(17%) saturate(420%) hue-rotate(3deg) brightness(96%);
+}
+
+.pixel-icon-dark {
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+}
+
+/* Pixel health-bar meter */
+.meter-track {
+  width: 100%;
+  height: 18px;
+  background: #120f0c;
+  border: 2px solid var(--brass-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  transition: width 260ms ease, background-color 260ms ease;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--sage) 0px,
+    var(--sage) 10px,
+    #687856 10px,
+    #687856 12px
+  );
+}
+
+.meter-fill.warn {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--candle) 0px,
+    var(--candle) 10px,
+    #d68f2e 10px,
+    #d68f2e 12px
+  );
+}
+
+.meter-fill.danger {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--oxblood-bright) 0px,
+    var(--oxblood-bright) 10px,
+    var(--oxblood) 10px,
+    var(--oxblood) 12px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-backdrop,
+  .crt-power-on,
+  .ink-reveal {
+    animation: none !important;
+  }
+  .btn-retro,
+  .btn-wax,
+  .meter-fill {
+    transition: none !important;
+  }
+}

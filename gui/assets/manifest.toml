@@ -1,0 +1,170 @@
+# Asset manifest for the mgmoe "Lamplit Terminal" GUI.
+#
+# Each [[asset]] is fetched by scripts/fetch_assets.py.
+#   url      : direct download URL
+#   dest     : path (relative to gui/assets/) for a single file, or a directory when `extract` is set
+#   extract  : optional list of glob patterns of zip members to extract (flattened into `dest`)
+#   license  : SPDX-ish licence identifier
+#   source   : human-facing page (used in ATTRIBUTIONS.md)
+#   author   : credit line
+
+# ---------------------------------------------------------------- fonts (Google Fonts repo)
+[[asset]]
+id = "font-cormorant-garamond"
+kind = "font"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+dest = "fonts/CormorantGaramond[wght].ttf"
+license = "OFL-1.1"
+author = "Christian Thalmann (Catharsis Fonts)"
+source = "https://fonts.google.com/specimen/Cormorant+Garamond"
+
+[[asset]]
+id = "font-cormorant-garamond-italic"
+kind = "font"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf"
+dest = "fonts/CormorantGaramond-Italic[wght].ttf"
+license = "OFL-1.1"
+author = "Christian Thalmann (Catharsis Fonts)"
+source = "https://fonts.google.com/specimen/Cormorant+Garamond"
+
+[[asset]]
+id = "font-cormorant-garamond-license"
+kind = "license"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/OFL.txt"
+dest = "fonts/licenses/CormorantGaramond-OFL.txt"
+license = "OFL-1.1"
+author = "Christian Thalmann (Catharsis Fonts)"
+source = "https://fonts.google.com/specimen/Cormorant+Garamond"
+
+[[asset]]
+id = "font-eb-garamond"
+kind = "font"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf"
+dest = "fonts/EBGaramond[wght].ttf"
+license = "OFL-1.1"
+author = "Georg Duffner, Octavio Pardo"
+source = "https://fonts.google.com/specimen/EB+Garamond"
+
+[[asset]]
+id = "font-eb-garamond-italic"
+kind = "font"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/ebgaramond/EBGaramond-Italic%5Bwght%5D.ttf"
+dest = "fonts/EBGaramond-Italic[wght].ttf"
+license = "OFL-1.1"
+author = "Georg Duffner, Octavio Pardo"
+source = "https://fonts.google.com/specimen/EB+Garamond"
+
+[[asset]]
+id = "font-eb-garamond-license"
+kind = "license"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/ebgaramond/OFL.txt"
+dest = "fonts/licenses/EBGaramond-OFL.txt"
+license = "OFL-1.1"
+author = "Georg Duffner, Octavio Pardo"
+source = "https://fonts.google.com/specimen/EB+Garamond"
+
+[[asset]]
+id = "font-vt323"
+kind = "font"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/vt323/VT323-Regular.ttf"
+dest = "fonts/VT323-Regular.ttf"
+license = "OFL-1.1"
+author = "Peter Hull"
+source = "https://fonts.google.com/specimen/VT323"
+
+[[asset]]
+id = "font-vt323-license"
+kind = "license"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/vt323/OFL.txt"
+dest = "fonts/licenses/VT323-OFL.txt"
+license = "OFL-1.1"
+author = "Peter Hull"
+source = "https://fonts.google.com/specimen/VT323"
+
+[[asset]]
+id = "font-pixelify-sans"
+kind = "font"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/pixelifysans/PixelifySans%5Bwght%5D.ttf"
+dest = "fonts/PixelifySans[wght].ttf"
+license = "OFL-1.1"
+author = "Stefie Justprince"
+source = "https://fonts.google.com/specimen/Pixelify+Sans"
+
+[[asset]]
+id = "font-pixelify-sans-license"
+kind = "license"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/pixelifysans/OFL.txt"
+dest = "fonts/licenses/PixelifySans-OFL.txt"
+license = "OFL-1.1"
+author = "Stefie Justprince"
+source = "https://fonts.google.com/specimen/Pixelify+Sans"
+
+[[asset]]
+id = "font-special-elite"
+kind = "font"
+url = "https://raw.githubusercontent.com/google/fonts/main/apache/specialelite/SpecialElite-Regular.ttf"
+dest = "fonts/SpecialElite-Regular.ttf"
+license = "Apache-2.0"
+author = "Astigmatic"
+source = "https://fonts.google.com/specimen/Special+Elite"
+
+[[asset]]
+id = "font-special-elite-license"
+kind = "license"
+url = "https://raw.githubusercontent.com/google/fonts/main/apache/specialelite/LICENSE.txt"
+dest = "fonts/licenses/SpecialElite-LICENSE.txt"
+license = "Apache-2.0"
+author = "Astigmatic"
+source = "https://fonts.google.com/specimen/Special+Elite"
+
+# ---------------------------------------------------------------- icons
+[[asset]]
+id = "icons-pixelarticons"
+kind = "icons"
+url = "https://codeload.github.com/halfmage/pixelarticons/zip/refs/heads/master"
+dest = "icons/pixelarticons"
+extract = ["*/svg/*.svg", "*/LICENSE"]
+license = "MIT"
+author = "Gerrit Halfmann"
+source = "https://github.com/halfmage/pixelarticons"
+
+# ---------------------------------------------------------------- textures (ambientCG, CC0)
+[[asset]]
+id = "tex-paper006"
+kind = "texture"
+url = "https://ambientcg.com/get?file=Paper006_1K-JPG.zip"
+dest = "textures/paper006"
+extract = ["*_Color.jpg", "*_NormalGL.jpg", "*_Roughness.jpg"]
+license = "CC0-1.0"
+author = "ambientCG (Lennart Demes)"
+source = "https://ambientcg.com/view?id=Paper006"
+
+[[asset]]
+id = "tex-paper003"
+kind = "texture"
+url = "https://ambientcg.com/get?file=Paper003_1K-JPG.zip"
+dest = "textures/paper003"
+extract = ["*_Color.jpg", "*_NormalGL.jpg", "*_Roughness.jpg"]
+license = "CC0-1.0"
+author = "ambientCG (Lennart Demes)"
+source = "https://ambientcg.com/view?id=Paper003"
+
+[[asset]]
+id = "tex-leather037"
+kind = "texture"
+url = "https://ambientcg.com/get?file=Leather037_1K-JPG.zip"
+dest = "textures/leather037"
+extract = ["*_Color.jpg", "*_NormalGL.jpg", "*_Roughness.jpg"]
+license = "CC0-1.0"
+author = "ambientCG (Lennart Demes)"
+source = "https://ambientcg.com/view?id=Leather037"
+
+[[asset]]
+id = "tex-wood051"
+kind = "texture"
+url = "https://ambientcg.com/get?file=Wood051_1K-JPG.zip"
+dest = "textures/wood051"
+extract = ["*_Color.jpg", "*_NormalGL.jpg", "*_Roughness.jpg"]
+license = "CC0-1.0"
+author = "ambientCG (Lennart Demes)"
+source = "https://ambientcg.com/view?id=Wood051"
