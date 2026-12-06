@@ -45,3 +45,9 @@ Gemma 4 / MedGemma 2 models have a **262,144-token** vocabulary. Standard `gguf.
 
 ### 5. Thought-Block Hygiene (`proxy.py`, `server.py`)
 `/v1/chat/completions` strips `<|channel>thought...<channel|>` blocks from prior assistant turns before forwarding multi-turn history, applies MedGemma 2 sampling defaults (`temperature=1.0, top_p=0.95, top_k=64`), and tracks `delta.reasoning_content` + `timings.predicted_per_second` for accurate `tok/s` telemetry.
+
+### 6. Local-First Clinical Studio (`src/mgmoe/clinical/`)
+- **Deterministic Calculators (`calculators.py`):** 8 clinical scores (`egfr_ckd_epi_2021`, `cockcroft_gault`, `anion_gap_corrected_na`, `cha2ds2_vasc`, `curb65`, `wells_pe`, `meld_na`, `map_bmi_bsa`) computed purely in Python with zero LLM math.
+- **DICOM & Bounding Boxes (`dicom_io.py`):** Applies HU window/level presets (`auto`, `lung`, `bone`, `soft_tissue`, `brain`, `mediastinum`), strips `HIPAA_DICOM_PHI_TAGS` from returned metadata, and extracts `[ymin, xmin, ymax, xmax]` (0–1000) bounding boxes.
+- **FHIR/HL7 & Safe Harbor PHI (`fhir_hl7.py`, `phi.py`):** Converts verbose FHIR R4 Bundles and HL7 v2 messages into compact Markdown tables with token-reduction metrics and regex-based HIPAA Safe Harbor PHI redaction.
+- **E4B Audio & Watermarked Export (`audio_io.py`, `templates.py`):** Resamples WAV dictation to 16 kHz mono 16-bit PCM (`<= 30s`) using `numpy` (Python 3.14-compatible, no `audioop`) and exports `md`/`json`/`html` drafts with a mandatory clinical review watermark.

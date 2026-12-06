@@ -9,6 +9,7 @@
   import ExaminationCard from './components/ExaminationCard.svelte';
   import SeanceTerminal from './components/SeanceTerminal.svelte';
   import ManuscriptChat from './components/ManuscriptChat.svelte';
+  import ClinicalStudio from './components/ClinicalStudio.svelte';
   import LedgerBench from './components/LedgerBench.svelte';
   import SpecimenGallery from './components/SpecimenGallery.svelte';
   import HelpGuide from './components/HelpGuide.svelte';
@@ -35,6 +36,7 @@
   let toast = $state('');
   let soundOn = $state(isSoundEnabled());
   let appShutdown = $state(false);
+  let clinicalHandoff = $state(null);
 
   const e4bDownloaded = $derived(Boolean(models.find((m) => m.key === 'e4b')?.files?.downloaded));
   const anyDownloading = $derived(models.some((m) => m.files?.downloading));
@@ -42,6 +44,7 @@
   const TABS = [
     { id: 'shelf', label: 'Library Shelf', icon: 'book-open.svg' },
     { id: 'chat', label: 'Chat', icon: 'feather.svg' },
+    { id: 'clinical', label: 'Clinical Studio', icon: 'heart.svg' },
     { id: 'seance', label: 'Séance CRT', icon: 'terminal.svg' },
     { id: 'exam', label: 'Examination', icon: 'cpu.svg' },
     { id: 'bench', label: 'Ledger', icon: 'chart-line.svg' },
@@ -299,7 +302,16 @@
               visionEnabled={vision}
               {e4bDownloaded}
               {busy}
+              initialHandoff={clinicalHandoff}
+              onHandoffConsumed={() => (clinicalHandoff = null)}
               onQuickSummonE4B={quickSummonE4B}
+            />
+          {:else if tab === 'clinical'}
+            <ClinicalStudio
+              onHandoff={(detail) => {
+                clinicalHandoff = detail;
+                tab = 'chat';
+              }}
             />
           {:else if tab === 'seance'}
             <SeanceTerminal

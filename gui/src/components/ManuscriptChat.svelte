@@ -7,12 +7,24 @@
     visionEnabled = false,
     e4bDownloaded = false,
     busy = false,
+    initialHandoff = null,
+    onHandoffConsumed = null,
     onQuickSummonE4B
   } = $props();
 
   let messages = $state([]);
   let prompt = $state('');
   let attachedImage = $state(null); // { name, dataUrl }
+
+  $effect(() => {
+    if (initialHandoff) {
+      if (initialHandoff.prompt) prompt = initialHandoff.prompt;
+      if (initialHandoff.imageDataUrl) {
+        attachedImage = { name: 'clinical-dicom.png', dataUrl: initialHandoff.imageDataUrl };
+      }
+      onHandoffConsumed?.();
+    }
+  });
   let enableThinking = $state(true);
   let streaming = $state(false);
   let lastTokS = $state(0);

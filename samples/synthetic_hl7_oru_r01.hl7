@@ -1,0 +1,6 @@
+MSH|^~\&|LAB|SYN_HOSP|EHR|SYN_HOSP|202501151030||ORU^R01|MSG001|P|2.5
+PID|1||MRN-998877||DOE^JANE||19650320|F|||123 Main Street^^Springfield^IL^62701||(555) 123-4567
+OBR|1|ORD100|RES100|BMP^Basic Metabolic Panel
+OBX|1|NM|2345-7^Glucose^LN||142|mg/dL|70-99|H|||F
+OBX|2|NM|2160-0^Creatinine^LN||1.4|mg/dL|0.6-1.1|H|||F
+DG1|1||E11.9^Type 2 diabetes mellitus without complications

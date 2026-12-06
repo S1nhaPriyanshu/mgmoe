@@ -371,6 +371,134 @@ def create_app(
 
                 ws_state["exit_task"] = asyncio.create_task(_delayed_exit())
 
+    # ------------------------------------------------------------------
+    # Clinical Studio API (/api/clinical/*)
+    # ------------------------------------------------------------------
+    from fastapi import File, Form, UploadFile
+    from .clinical import (
+        WINDOW_PRESETS,
+        export_clinical_draft,
+        extract_bounding_boxes,
+        list_calculators,
+        list_templates,
+        parse_clinical_record,
+        prepare_e4b_audio_wav,
+        redact_phi_text,
+        render_dicom_bytes,
+        run_calculator,
+    )
+
+    samples_dir = Path(__file__).resolve().parents[2] / "samples"
+
+    @app.get("/api/clinical/samples")
+    def clinical_samples() -> dict[str, Any]:
+        files = []
+        if samples_dir.exists():
+            for p in sorted(samples_dir.iterdir()):
+                if p.is_file():
+                    files.append({"name": p.name, "size_bytes": p.stat().st_size})
+        return {"samples": files}
+
+    @app.post("/api/clinical/dicom/render")
+    async def clinical_dicom_render(
+        file: UploadFile | None = File(default=None),
+        sample_name: str | None = Form(default=None),
+        preset: str = Form(default="auto"),
+        wc: float | None = Form(default=None),
+        ww: float | None = Form(default=None),
+        strip_phi: bool = Form(default=True),
+    ) -> dict[str, Any]:
+        if file is not None:
+            raw = await file.read()
+        elif sample_name:
+            target = (samples_dir / Path(sample_name).name).resolve()
+            if not target.is_file() or target.parent != samples_dir.resolve():
+                raise HTTPException(status_code=404, detail="Sample DICOM not found")
+            raw = target.read_bytes()
+        else:
+            raise HTTPException(status_code=400, detail="Provide file or sample_name")
+        try:
+            return render_dicom_bytes(raw, preset=preset, wc=wc, ww=ww, strip_phi=strip_phi)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"DICOM render failed: {exc}") from exc
+
+    @app.get("/api/clinical/dicom/presets")
+    def clinical_dicom_presets() -> dict[str, Any]:
+        return {"presets": {k: {"wc": v[0], "ww": v[1]} for k, v in WINDOW_PRESETS.items()}}
+
+    @app.post("/api/clinical/bbox/extract")
+    def clinical_bbox_extract(body: dict[str, Any]) -> dict[str, Any]:
+        return {"boxes": extract_bounding_boxes(str(body.get("text", "")))}
+
+    @app.post("/api/clinical/parse")
+    def clinical_parse(body: dict[str, Any]) -> dict[str, Any]:
+        raw_text = str(body.get("text", ""))
+        sample_name = body.get("sample_name")
+        if not raw_text and sample_name:
+            target = (samples_dir / Path(str(sample_name)).name).resolve()
+            if not target.is_file() or target.parent != samples_dir.resolve():
+                raise HTTPException(status_code=404, detail="Sample record not found")
+            raw_text = target.read_text(encoding="utf-8")
+        if not raw_text:
+            raise HTTPException(status_code=400, detail="Provide text or sample_name")
+        try:
+            return parse_clinical_record(
+                raw_text,
+                fmt=str(body.get("format", "auto")),
+                redact_phi=bool(body.get("redact_phi", True)),
+            )
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Parse failed: {exc}") from exc
+
+    @app.post("/api/clinical/redact")
+    def clinical_redact(body: dict[str, Any]) -> dict[str, Any]:
+        return redact_phi_text(str(body.get("text", "")))
+
+    @app.get("/api/clinical/calculators")
+    def clinical_calculators_list() -> dict[str, Any]:
+        return {"calculators": list_calculators()}
+
+    @app.post("/api/clinical/calculators/run")
+    def clinical_calculators_run(body: dict[str, Any]) -> dict[str, Any]:
+        calc_id = str(body.get("calculator", ""))
+        params = body.get("params") or {}
+        try:
+            return run_calculator(calc_id, dict(params))
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Calculator error: {exc}") from exc
+
+    @app.get("/api/clinical/templates")
+    def clinical_templates_list() -> dict[str, Any]:
+        return {"templates": list_templates()}
+
+    @app.post("/api/clinical/export")
+    def clinical_export(body: dict[str, Any]) -> dict[str, str]:
+        return export_clinical_draft(
+            content=str(body.get("content", "")),
+            title=str(body.get("title", "Clinical Draft")),
+            fmt=str(body.get("format", "md")),
+            model_id=str(body.get("model_id", "")),
+        )
+
+    @app.post("/api/clinical/audio/prepare")
+    async def clinical_audio_prepare(
+        file: UploadFile | None = File(default=None),
+        sample_name: str | None = Form(default=None),
+    ) -> dict[str, Any]:
+        if file is not None:
+            raw = await file.read()
+        elif sample_name:
+            target = (samples_dir / Path(sample_name).name).resolve()
+            if not target.is_file() or target.parent != samples_dir.resolve():
+                raise HTTPException(status_code=404, detail="Sample audio not found")
+            raw = target.read_bytes()
+        else:
+            raise HTTPException(status_code=400, detail="Provide file or sample_name")
+        try:
+            return prepare_e4b_audio_wav(raw)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Audio prepare failed: {exc}") from exc
+
     if GUI_ASSETS_DIR.exists():
         app.mount("/assets", StaticFiles(directory=str(GUI_ASSETS_DIR)), name="assets")
     if (GUI_DIST_DIR / "index.html").exists():

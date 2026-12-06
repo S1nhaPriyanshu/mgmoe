@@ -104,6 +104,43 @@ def bench(
     return run_bench_sweep(plan_obj, probe_obj).model_dump()
 
 
+@mcp.tool()
+def clinical_calc(calculator: str, params: dict) -> dict:
+    """Run a deterministic clinical calculator (e.g., egfr_ckd_epi_2021, curb65, meld_na)."""
+    from .clinical import run_calculator
+
+    return run_calculator(calculator, params)
+
+
+@mcp.tool()
+def parse_clinical_record(text: str, fmt: str = "auto", redact_phi: bool = True) -> dict:
+    """Parse FHIR R4 JSON or HL7 v2 text into compact Markdown with optional HIPAA PHI redaction."""
+    from .clinical import parse_clinical_record as _parse
+
+    return _parse(text, fmt=fmt, redact_phi=redact_phi)
+
+
+@mcp.tool()
+def redact_phi(text: str) -> dict:
+    """Redact HIPAA Safe Harbor identifiers (SSN, MRN, phone, email, DOB, dates, addresses) from text."""
+    from .clinical import redact_phi_text
+
+    return redact_phi_text(text)
+
+
+@mcp.tool()
+def inspect_dicom(path: str, preset: str = "auto", strip_phi: bool = True) -> dict:
+    """Inspect a local DICOM file, returning de-identified metadata and window/level parameters."""
+    from pathlib import Path
+    from .clinical import render_dicom_bytes
+
+    raw = Path(path).read_bytes()
+    res = render_dicom_bytes(raw, preset=preset, strip_phi=strip_phi)
+    res.pop("png_base64", None)
+    res.pop("data_url", None)
+    return res
+
+
 def run_mcp() -> None:
     """Run the stdio MCP server."""
     mcp.run(transport="stdio")

@@ -21,6 +21,13 @@ Streams `llama-server` output in real time, shows `DECODE (tok/s)`, `MAJFLT/S` (
 - **Attach Images:** Click **`Image`** or drag-and-drop a PNG/JPG onto the input box (enable **Vision mmproj** on Library Shelf first).
 - **Thinking Mode:** Toggle step-by-step reasoning; hidden thoughts appear in collapsible **Marginalia** and are stripped from follow-up turns.
 
+### Clinical Studio
+- **DICOM Radiology:** Load a local `.dcm` file or click **Load Synthetic Chest Phantom**. Switch HU window/level presets (`auto`, `lung`, `bone`, `soft_tissue`, `brain`, `mediastinum`), strip HIPAA PHI tags, and click **Send Image to MedGemma Chat** for one-click handoff.
+- **FHIR / HL7 & PHI:** Paste FHIR R4 JSON or HL7 v2 messages (or load the bundled synthetic samples), apply deterministic HIPAA Safe Harbor PHI redaction, inspect token-reduction metrics, and hand off the compact Markdown summary to Chat.
+- **Calculators:** Run 8 deterministic clinical calculators (`egfr_ckd_epi_2021`, `cockcroft_gault`, `anion_gap_corrected_na`, `cha2ds2_vasc`, `curb65`, `wells_pe`, `meld_na`, `map_bmi_bsa`) with zero LLM math.
+- **Templates:** Pick from 6 clinical prompt templates (`soap_note`, `discharge_summary`, `radiology_report`, `derm_path_ddx`, `renal_med_safety`, `patient_handout`) with E4B/26B routing hints and one-click Chat handoff.
+- **Dictation (E4B):** Upload a `.wav` file (or load the synthetic 16 kHz sample) to resample to 16 kHz mono 16-bit PCM and trim to `<= 30s` for MedGemma E4B.
+
 ### Ledger (Auto-Tune) & Help
 - **Ledger:** Click **`Sweep`** to benchmark `-ncmoe ± 2` and P-core thread counts via `llama-bench` and cache the fastest profile in `profiles.json`.
 - **Help:** Built-in searchable plain-English glossary for non-technical users.
@@ -38,6 +45,17 @@ curl -s http://127.0.0.1:8742/v1/chat/completions \
   }'
 ```
 
+### Clinical REST API (`/api/clinical/*`)
+- `GET /api/clinical/samples` — list bundled synthetic de-identified fixtures
+- `POST /api/clinical/dicom/render` — decode `.dcm`, apply HU window/level, strip PHI, return PNG base64
+- `GET /api/clinical/dicom/presets` — list HU window/level presets
+- `POST /api/clinical/bbox/extract` — extract `[ymin, xmin, ymax, xmax]` bounding boxes
+- `POST /api/clinical/parse` — parse FHIR R4 / HL7 v2 into compact Markdown + token metrics
+- `POST /api/clinical/redact` — deterministic HIPAA Safe Harbor PHI redaction
+- `GET /api/clinical/calculators` & `POST /api/clinical/calculators/run` — list and run deterministic calculators
+- `GET /api/clinical/templates` & `POST /api/clinical/export` — list templates and export watermarked `md`/`json`/`html` drafts
+- `POST /api/clinical/audio/prepare` — resample WAV to 16 kHz mono (`<= 30s`) for E4B
+
 ## 3. Using with Antigravity IDE (MCP)
 
-Register `mgmoe mcp` in `~/.gemini/config/mcp_config.json` to let Antigravity agents call `probe`, `plan`, `start`, `stop`, `status`, `logs`, and `bench` directly.
+Register `mgmoe mcp` in `~/.gemini/config/mcp_config.json` to let Antigravity agents call runtime tools (`probe`, `plan`, `start`, `stop`, `status`, `logs`, `bench`) and clinical tools (`clinical_calc`, `parse_clinical_record`, `redact_phi`, `inspect_dicom`) directly.

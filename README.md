@@ -4,7 +4,7 @@
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-c5a059?style=flat-square&logo=python&logoColor=16130f)
 ![License: MIT](https://img.shields.io/badge/License-MIT-7d8f69?style=flat-square)
 
-`mgmoe` is a local-first Linux launcher, deterministic VRAM/RAM budget planner, auto-tuner, stdio MCP server, and **"Lamplit Terminal"** desktop GUI (dark academia × retro playful) for running **Google MedGemma 2 E4B** and **MedGemma 2 26B MoE** on an 8 GB consumer GPU.
+`mgmoe` is a local-first Linux launcher, deterministic VRAM/RAM budget planner, auto-tuner, stdio MCP server, and **"Lamplit Terminal"** desktop GUI + **Clinical Studio** (dark academia × retro playful) for running **Google MedGemma 2 E4B** and **MedGemma 2 26B MoE** on an 8 GB consumer GPU.
 
 ## Highlights
 
@@ -13,7 +13,8 @@
 - **Thrash Guard:** Monitors `/proc/<pid>/stat` major page faults (`majflt/s`) so you know immediately if offloaded experts spill to NVMe SSD.
 - **100% Local Sandbox (`127.0.0.1`):** Both `mgmoe` and `llama-server` bind strictly to loopback. Nothing leaves your machine after weights are downloaded.
 - **Zero-`sudo` Linux App:** Installs into `~/.local/bin/` and your desktop application menu, with auto-detection for CUDA 12.8, Vulkan, or CPU `llama.cpp` binaries.
-- **Antigravity IDE MCP Server:** Exposes `probe`, `plan`, `start`, `stop`, `status`, `logs`, and `bench` tools over stdio.
+- **Local-First Clinical Studio:** Built-in DICOM viewer (HU window/level presets, HIPAA PHI tag stripping, `[ymin, xmin, ymax, xmax]` bounding-box extraction), FHIR R4 / HL7 v2 parser with compact Markdown summaries & token-reduction metrics, deterministic HIPAA Safe Harbor PHI redaction, 8 deterministic clinical calculators (zero LLM math), 6 clinical prompt templates with E4B/26B routing hints & watermarked draft export (`md`/`json`/`html`), E4B 16 kHz mono WAV dictation prep, and synthetic de-identified `samples/` fixtures.
+- **Antigravity IDE MCP Server:** Exposes 11 tools over stdio: `probe`, `plan`, `start`, `stop`, `status`, `logs`, `bench`, `clinical_calc`, `parse_clinical_record`, `redact_phi`, and `inspect_dicom`.
 
 ## Supported Models
 
@@ -92,9 +93,10 @@ Add to `~/.gemini/config/mcp_config.json` (or `.agents/mcp_config.json`):
 │   ├── assets/                # manifest.toml, ATTRIBUTIONS.md, custom pixel owl mascot
 │   └── src/                   # Svelte 5 + GSAP "Lamplit Terminal" frontend
 ├── packaging/linux/           # Freedesktop .desktop template
-├── scripts/                   # Asset fetcher, mascot processor, Linux installer & bundler
-├── src/mgmoe/                 # Core Python package (CLI, FastAPI, planner, launcher, MCP)
-└── tests/                     # Pytest suite (planner, GGUF reader, proxy, API, packaging)
+├── samples/                   # Synthetic de-identified DICOM, FHIR R4, HL7 v2 & 16 kHz WAV fixtures
+├── scripts/                   # Asset fetcher, mascot processor, sample generator, Linux installer & bundler
+├── src/mgmoe/                 # Core Python package (CLI, FastAPI, planner, launcher, MCP, clinical/)
+└── tests/                     # Pytest suite (planner, GGUF reader, proxy, API, clinical, packaging)
 ```
 
 ## Documentation & Policies
@@ -114,6 +116,6 @@ pip install -e ".[dev]"
 pytest -v
 ```
 
-Unit and integration tests (`tests/`) pass locally (`22 passed`).
+Unit and integration tests (`tests/`) pass locally (`29 passed`).
 
 > **Clinical Disclaimer:** MedGemma 2 is a developer foundation model, not a certified medical device. Always validate outputs with qualified clinical oversight.
