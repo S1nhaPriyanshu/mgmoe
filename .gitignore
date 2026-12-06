@@ -19,3 +19,6 @@ models/
 bench/
 dist/
 profiles.json
+.env
+.env.*
+!.env.example

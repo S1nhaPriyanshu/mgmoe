@@ -16,7 +16,7 @@ from typing import Any
 import httpx
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -373,8 +373,18 @@ def create_app(
 
     if GUI_ASSETS_DIR.exists():
         app.mount("/assets", StaticFiles(directory=str(GUI_ASSETS_DIR)), name="assets")
-    if GUI_DIST_DIR.exists():
+    if (GUI_DIST_DIR / "index.html").exists():
         app.mount("/", StaticFiles(directory=str(GUI_DIST_DIR), html=True), name="gui")
+    else:
+
+        @app.get("/", response_class=HTMLResponse)
+        def gui_not_built() -> HTMLResponse:
+            return HTMLResponse(
+                "<!doctype html><html><head><title>mgmoe — Lamplit Terminal</title></head>"
+                "<body><h1>mgmoe — Lamplit Terminal</h1>"
+                "<p>Frontend bundle not built yet. Run <code>cd gui && npm install && npm run build</code>.</p>"
+                "</body></html>"
+            )
 
     return app
 

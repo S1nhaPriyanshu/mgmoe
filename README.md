@@ -1,5 +1,9 @@
 # `mgmoe` — MedGemma 2 (E4B & 26B MoE) on 8 GB VRAM
 
+[![CI](https://github.com/S1nhaPriyanshu/mgmoe/actions/workflows/ci.yml/badge.svg)](https://github.com/S1nhaPriyanshu/mgmoe/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-c5a059?style=flat-square&logo=python&logoColor=16130f)
+![License: MIT](https://img.shields.io/badge/License-MIT-7d8f69?style=flat-square)
+
 `mgmoe` is a local-first Linux launcher, deterministic VRAM/RAM budget planner, auto-tuner, stdio MCP server, and **"Lamplit Terminal"** desktop GUI (dark academia × retro playful) for running **Google MedGemma 2 E4B** and **MedGemma 2 26B MoE** on an 8 GB consumer GPU.
 
 ## Highlights
@@ -81,6 +85,7 @@ Add to `~/.gemini/config/mcp_config.json` (or `.agents/mcp_config.json`):
 ├── .github/workflows/ci.yml   # Python pytest + Svelte GUI build CI
 ├── docs/
 │   ├── ARCHITECTURE.md        # System diagram, KV math, fast GGUF reader, thrash guard
+│   ├── TECHNICAL_AUDIT.md     # Measured GGUF geometry, 82.9x parser benchmark & plan proof
 │   ├── INSTALL.md             # Zero-sudo Linux & portable bundle setup
 │   └── USAGE.md               # Non-technical GUI guide, CLI, OpenAI API & MCP usage
 ├── gui/
@@ -94,11 +99,21 @@ Add to `~/.gemini/config/mcp_config.json` (or `.agents/mcp_config.json`):
 
 ## Documentation & Policies
 
+- [Technical Audit & Measured Proof](docs/TECHNICAL_AUDIT.md)
 - [Architecture Deep Dive](docs/ARCHITECTURE.md)
 - [Installation Guide](docs/INSTALL.md)
 - [Usage Guide](docs/USAGE.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security & Clinical Safety Policy](SECURITY.md)
 - [Third-Party Asset Attributions](gui/assets/ATTRIBUTIONS.md)
+
+## Verification
+
+```bash
+pip install -e ".[dev]"
+pytest -v
+```
+
+Unit and integration tests (`tests/`) pass locally (`22 passed`).
 
 > **Clinical Disclaimer:** MedGemma 2 is a developer foundation model, not a certified medical device. Always validate outputs with qualified clinical oversight.

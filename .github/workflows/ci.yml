@@ -20,7 +20,7 @@ jobs:
       - name: Install package and run pytest
         run: |
           python -m pip install --upgrade pip
-          pip install -e .
+          pip install -e ".[dev]"
           pytest -v
 
   gui-build:
